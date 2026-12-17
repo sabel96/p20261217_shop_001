@@ -1,0 +1,40 @@
+---
+import Layout from "../../components/Layout.astro";
+import Grid from "../../components/Grid.astro";
+import { piezas, categorias, marca } from "../../catalogo";
+export function getStaticPaths() {
+  return categorias.map((c) => ({
+    params: { categoria: c.slug },
+    props: { c },
+  }));
+}
+const { c } = Astro.props;
+const items = piezas.filter((p) => p.categoria === c.slug);
+---
+
+<Layout title={c.nombre + " | " + marca} description={c.descripcion}>
+  <section class="wrap shop">
+    <a class="back" href="/">
+      Inicio
+    </a>
+    <h1>{c.nombre}</h1>
+    <div class="filters" hidden>
+      <label>
+        <input type="checkbox" id="only" /> Solo disponibles
+      </label>
+      <label>
+        Ordenar
+        <select id="order">
+          <option value="nuevo">Más recientes</option>
+          <option value="asc">Menor precio</option>
+          <option value="desc">Mayor precio</option>
+        </select>
+      </label>
+    </div>
+    <h2 class="sr">Piezas de la colección</h2>
+    <p id="results" role="status">
+      {items.length} piezas
+    </p>
+    <Grid items={items} eager />
+  </section>
+</Layout>

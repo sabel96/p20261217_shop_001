@@ -1,0 +1,142 @@
+---
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "../styles/global.css";
+import Icon from "./Icon.astro";
+import {
+  marca,
+  categorias,
+  categoria,
+  demo,
+  foto,
+  piezas,
+  ruta,
+} from "../catalogo";
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema?: object;
+  hiddenPage?: boolean;
+}
+const {
+  title,
+  description,
+  image = "/fotos/portada-1280.webp",
+  schema,
+  hiddenPage,
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ...categorias.map((c) => [c.nombre, categoria(c.slug)]),
+  ["Sobre Edy", "/#edy"],
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(demo || hiddenPage) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <link rel="icon" href="/ev.svg" />
+    {!demo && schema && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Saltar al contenido
+    </a>
+    <header>
+      <nav aria-label="Principal">
+        <button class="menu" aria-label="Abrir menú" data-open="nav">
+          <Icon name="menu" />
+        </button>
+        {links.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+      <a class="logo" href="/" aria-label="Edy Vidal, inicio">
+        {marca}
+      </a>
+      <div class="tools" hidden>
+        <button data-open="fav" aria-label="Ver favoritos">
+          <Icon name="heart" />
+        </button>
+        <button data-open="bag" aria-label="Ver cesta">
+          <Icon name="bag" />
+          <span id="count">0</span>
+        </button>
+      </div>
+    </header>
+    <noscript>
+      <nav class="fallback">
+        {links.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    </noscript>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <a href="/" class="logo">
+        {marca}
+      </a>
+      <nav aria-label="Pie de página">
+        {links.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+      {demo && (
+        <small>
+          Demo · Imágenes generadas, productos y precios de ejemplo. Compras
+          desactivadas.
+        </small>
+      )}
+    </footer>
+    <dialog aria-labelledby="dt">
+      <div class="line">
+        <h2 id="dt">Menú</h2>
+        <button aria-label="Cerrar" autofocus data-close>
+          <Icon name="close" />
+        </button>
+      </div>
+      <nav id="mobile">
+        {links.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+      <div id="list"></div>
+      <p id="total"></p>
+      <a class="cta" href={categoria(categorias[0].slug)}>
+        Ver {categorias[0].nombre.toLowerCase()}
+      </a>
+    </dialog>
+    <div class="sr" role="status" id="status"></div>
+    <script
+      type="application/json"
+      id="data"
+      set:html={JSON.stringify(
+        piezas.map((p) => ({ ...p, url: ruta(p), img: foto(p, 320) })),
+      ).replaceAll("<", "\\u003c")}
+    />
+    <script>
+      import "../tienda";
+    </script>
+  </body>
+</html>

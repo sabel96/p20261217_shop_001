@@ -1,0 +1,133 @@
+---
+import Layout from "../../components/Layout.astro";
+import Grid from "../../components/Grid.astro";
+import Icon from "../../components/Icon.astro";
+import {
+  piezas,
+  categorias,
+  categoria,
+  marca,
+  foto,
+  ruta,
+  euros,
+  demo,
+} from "../../catalogo";
+export function getStaticPaths() {
+  return piezas.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const cat = categorias.find((c) => c.slug === p.categoria)!;
+const available = p.estado === "Disponible";
+const related = piezas
+  .filter(
+    (q) =>
+      q.slug !== p.slug &&
+      q.estado === "Disponible" &&
+      q.categoria === p.categoria,
+  )
+  .slice(0, 4);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      name: p.nombre,
+      image: abs(foto(p)),
+      description: p.descripcion,
+      color: p.color,
+      brand: { "@type": "Brand", name: marca },
+      ...(available
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: p.precio,
+              priceCurrency: "EUR",
+              availability: "https://schema.org/InStock",
+              url: abs(ruta(p)),
+            },
+          }
+        : {}),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        ["Inicio", "/"],
+        [cat.nombre, categoria(cat.slug)],
+        [p.nombre, ruta(p)],
+      ].map(([name, url], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item: abs(url),
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={p.nombre + " · " + cat.nombre + " | " + marca}
+  description={p.descripcion + " " + p.estado + "."}
+  image={foto(p)}
+  schema={schema}
+>
+  <section class="wrap detail">
+    <nav class="crumb" aria-label="Migas de pan">
+      <a href="/">Inicio</a> / <a href={categoria(cat.slug)}>{cat.nombre}</a> /{" "}
+      {p.nombre}
+    </nav>
+    <div class="product">
+      <a href={foto(p)} aria-label={"Abrir fotografía de " + p.nombre}>
+        <img
+          width="620"
+          height="620"
+          src={foto(p)}
+          alt={p.descripcion}
+          fetchpriority="high"
+        />
+      </a>
+      <div>
+        <p class="label">{p.estado}</p>
+        <h1>{p.nombre}</h1>
+        {available && <strong>{euros(p.precio)}</strong>}
+        <p>{p.descripcion}</p>
+        <p>Color · {p.color}</p>
+        {demo && (
+          <small>
+            Demostración con datos e imágenes de ejemplo. No se realizan compras
+            ni reservas.
+          </small>
+        )}
+        <div class="actions">
+          {available ? (
+            <button hidden class="cta" data-add={p.slug}>
+              Añadir a la cesta
+            </button>
+          ) : (
+            <a class="cta" href={categoria(cat.slug) + "?estado=disponibles"}>
+              Ver disponibles
+            </a>
+          )}
+          <button
+            hidden
+            aria-label={"Favoritos, " + p.nombre}
+            aria-pressed="false"
+            data-save={p.slug}
+          >
+            <Icon name="heart" />
+          </button>
+        </div>
+        <noscript>
+          Activa JavaScript para usar la cesta y los favoritos.
+        </noscript>
+      </div>
+    </div>
+    {related.length > 0 && (
+      <>
+        <h2 class="heading">Otras piezas disponibles</h2>
+        <Grid items={related} />
+      </>
+    )}
+  </section>
+</Layout>

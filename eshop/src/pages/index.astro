@@ -1,0 +1,62 @@
+---
+import Layout from "../components/Layout.astro";
+import Grid from "../components/Grid.astro";
+import Icon from "../components/Icon.astro";
+import { piezas } from "../catalogo";
+---
+
+<Layout
+  title="Edy Vidal | Bolsos artesanales hechos a mano"
+  description="Descubre los bolsos hechos a mano por Edy Vidal. Explora la colección de piezas únicas y consulta la disponibilidad de cada diseño."
+>
+  <section class="hero">
+    <picture>
+      <source
+        media="(max-width: 700px)"
+        srcset="/fotos/movil-480.webp 480w, /fotos/movil-800.webp 800w"
+        sizes="100vw"
+      />
+      <img
+        src="/fotos/portada-1280.webp"
+        srcset="/fotos/portada-800.webp 800w, /fotos/portada-1280.webp 1280w, /fotos/portada-1600.webp 1600w, /fotos/portada-1983.webp 1983w"
+        sizes="100vw"
+        width="1983"
+        height="793"
+        fetchpriority="high"
+        alt="Bolso de punto terracota al hombro sobre una camisa de lino claro"
+      />
+    </picture>
+    <div class="copy">
+      <p class="label">Piezas únicas</p>
+      <h1>
+        Bolsos hechos
+        <br />
+        <em>a mano</em>
+      </h1>
+      <a class="cta" href="/tienda/bolsos/">
+        Ver colección <Icon name="arrow" />
+      </a>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="line heading">
+      <h2>Últimas creaciones</h2>
+      <a class="all" href="/tienda/bolsos/">
+        Ver todas <Icon name="arrow" />
+      </a>
+    </div>
+    <Grid items={piezas.slice(0, 4)} />
+  </section>
+  <section id="edy">
+    <p class="label">Sobre Edy</p>
+    <h2>Edy Vidal</h2>
+    <p>
+      Edy Vidal crea bolsos a mano, uno a uno. Cada pieza es única. En la
+      colección puedes ver tanto los diseños disponibles como los que ya se han
+      vendido.
+    </p>
+    <a class="all" href="/tienda/bolsos/?estado=disponibles">
+      Ver piezas disponibles <Icon name="arrow" />
+    </a>
+  </section>
+</Layout>
