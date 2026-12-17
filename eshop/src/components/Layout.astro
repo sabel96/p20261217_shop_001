@@ -1,4 +1,5 @@
 ---
+import { base } from "../catalogo";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
@@ -23,14 +24,14 @@ interface Props {
 const {
   title,
   description,
-  image = "/fotos/portada-1280.webp",
+  image = base + "fotos/portada-1280.webp",
   schema,
   hiddenPage,
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const links = [
   ...categorias.map((c) => [c.nombre, categoria(c.slug)]),
-  ["Sobre Edy", "/#edy"],
+  ["Sobre Edy", base + "#edy"],
 ];
 ---
 
@@ -49,7 +50,7 @@ const links = [
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:image" content={new URL(image, Astro.site)} />
-    <link rel="icon" href="/ev.svg" />
+    <link rel="icon" href={base + "ev.svg"} />
     {!demo && schema && (
       <script
         type="application/ld+json"
@@ -70,7 +71,7 @@ const links = [
           <a href={href}>{label}</a>
         ))}
       </nav>
-      <a class="logo" href="/" aria-label="Edy Vidal, inicio">
+      <a class="logo" href={base} aria-label="Edy Vidal, inicio">
         {marca}
       </a>
       <div class="tools" hidden>
@@ -94,7 +95,7 @@ const links = [
       <slot />
     </main>
     <footer>
-      <a href="/" class="logo">
+      <a href={base} class="logo">
         {marca}
       </a>
       <nav aria-label="Pie de página">

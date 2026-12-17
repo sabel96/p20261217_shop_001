@@ -1,3 +1,4 @@
+export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const marca = "Edy Vidal";
 export const demo = true;
 export const categorias = [
@@ -65,7 +66,7 @@ export const euros = (precio: number) =>
     currency: "EUR",
     minimumFractionDigits: 0,
   }).format(precio);
-export const ruta = (p: Pieza) => "/pieza/" + p.slug + "/";
-export const categoria = (slug: string) => "/tienda/" + slug + "/";
+export const ruta = (p: Pieza) => base + "pieza/" + p.slug + "/";
+export const categoria = (slug: string) => base + "tienda/" + slug + "/";
 export const foto = (p: Pieza, w = 620) =>
-  "/fotos/" + p.slug + "-" + w + ".webp";
+  base + "fotos/" + p.slug + "-" + w + ".webp";

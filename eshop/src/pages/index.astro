@@ -1,4 +1,5 @@
 ---
+import { base } from "../catalogo";
 import Layout from "../components/Layout.astro";
 import Grid from "../components/Grid.astro";
 import Icon from "../components/Icon.astro";
@@ -13,12 +14,12 @@ import { piezas } from "../catalogo";
     <picture>
       <source
         media="(max-width: 700px)"
-        srcset="/fotos/movil-480.webp 480w, /fotos/movil-800.webp 800w"
+        srcset={base + "fotos/movil-480.webp 480w" + ", " + base + "fotos/movil-800.webp 800w"}
         sizes="100vw"
       />
       <img
-        src="/fotos/portada-1280.webp"
-        srcset="/fotos/portada-800.webp 800w, /fotos/portada-1280.webp 1280w, /fotos/portada-1600.webp 1600w, /fotos/portada-1983.webp 1983w"
+        src={base + "fotos/portada-1280.webp"}
+        srcset={base + "fotos/portada-800.webp 800w" + ", " + base + "fotos/portada-1280.webp 1280w" + ", " + base + "fotos/portada-1600.webp 1600w" + ", " + base + "fotos/portada-1983.webp 1983w"}
         sizes="100vw"
         width="1983"
         height="793"
@@ -33,7 +34,7 @@ import { piezas } from "../catalogo";
         <br />
         <em>a mano</em>
       </h1>
-      <a class="cta" href="/tienda/bolsos/">
+      <a class="cta" href={base + "tienda/bolsos/"}>
         Ver colección <Icon name="arrow" />
       </a>
     </div>
@@ -41,7 +42,7 @@ import { piezas } from "../catalogo";
   <section class="wrap">
     <div class="line heading">
       <h2>Últimas creaciones</h2>
-      <a class="all" href="/tienda/bolsos/">
+      <a class="all" href={base + "tienda/bolsos/"}>
         Ver todas <Icon name="arrow" />
       </a>
     </div>
@@ -55,7 +56,7 @@ import { piezas } from "../catalogo";
       colección puedes ver tanto los diseños disponibles como los que ya se han
       vendido.
     </p>
-    <a class="all" href="/tienda/bolsos/?estado=disponibles">
+    <a class="all" href={base + "tienda/bolsos/?estado=disponibles"}>
       Ver piezas disponibles <Icon name="arrow" />
     </a>
   </section>

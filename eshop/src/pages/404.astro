@@ -1,4 +1,5 @@
 ---
+import { base } from "../catalogo";
 import Layout from "../components/Layout.astro";
 ---
 
@@ -9,7 +10,7 @@ import Layout from "../components/Layout.astro";
 >
   <section class="wrap">
     <h1>Página no encontrada</h1>
-    <a class="cta" href="/">
+    <a class="cta" href={base}>
       Volver al inicio
     </a>
   </section>
